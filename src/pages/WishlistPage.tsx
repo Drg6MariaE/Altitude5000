@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../cart/useCart";
-import { products } from "../data/mockStore";
+import { products } from "../data/catalog";
 import type { Product } from "../types/store";
 import { useWishlist } from "../wishlist/useWishlist";
 import { eurToRon } from "../utils/currency";

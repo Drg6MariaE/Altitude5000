@@ -1,4 +1,4 @@
-// mockStore prices are EUR; UI uses RON.
+// Catalog prices are EUR; UI uses RON.
 export const EUR_TO_RON = 4.97;
 
 export const FREE_SHIPPING_RON = 150;

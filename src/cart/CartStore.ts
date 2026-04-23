@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import { products } from "../data/mockStore";
+import { products } from "../data/catalog";
 
 export interface CartEntry {
   productId: string;

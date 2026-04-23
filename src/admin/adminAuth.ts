@@ -1,6 +1,6 @@
 const ADMIN_SESSION_KEY = "altitude5000-admin-session";
 
-// Allowed admin emails (change before prod).
+/** Emails that may open the admin screen when paired with the access code below. */
 const ALLOWED_ADMIN_EMAILS = ["maria@example.com", "admin@example.com"];
 const ADMIN_ACCESS_CODE = "ALTITUDE5000_ADMIN";
 

@@ -13,7 +13,7 @@ export interface Product {
   slug: string;
   category: ProductCategory;
   origin: string;
-  price: number; // EUR in mockStore
+  price: number; // EUR in catalog data
   rating: number;
   stock: number;
   description: string;

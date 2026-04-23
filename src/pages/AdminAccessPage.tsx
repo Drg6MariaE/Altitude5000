@@ -19,7 +19,7 @@ export const AdminAccessPage = () => {
     event.preventDefault();
 
     if (!validateAdminCredentials(email, accessCode)) {
-      setError("Unauthorized admin credentials.");
+      setError("That email or access code is not recognized.");
       return;
     }
 

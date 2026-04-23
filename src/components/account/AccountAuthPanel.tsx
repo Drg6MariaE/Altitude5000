@@ -92,7 +92,7 @@ export function AccountAuthPanel() {
     try {
       await signInWithGoogle();
     } catch {
-      setError("Could not connect with Google. Try again.");
+      setError("Google sign-in did not complete. Try again.");
     } finally {
       setOauthBusy(null);
     }
@@ -104,7 +104,7 @@ export function AccountAuthPanel() {
     try {
       await signInWithApple();
     } catch {
-      setError("Could not connect with Apple. Try again.");
+      setError("Apple sign-in did not complete. Try again.");
     } finally {
       setOauthBusy(null);
     }
@@ -258,7 +258,7 @@ export function AccountAuthPanel() {
           disabled={oauthBusy !== null}
         >
           <GoogleIcon />
-          {oauthBusy === "google" ? "Connecting…" : "Continue with Google"}
+          {oauthBusy === "google" ? "Signing in…" : "Continue with Google"}
         </button>
         <button
           type="button"
@@ -267,12 +267,12 @@ export function AccountAuthPanel() {
           disabled={oauthBusy !== null}
         >
           <AppleIcon />
-          {oauthBusy === "apple" ? "Connecting…" : "Continue with Apple"}
+          {oauthBusy === "apple" ? "Signing in…" : "Continue with Apple"}
         </button>
       </div>
 
       <p className="account-page__auth-note">
-        Google and Apple buttons complete a simulated sign-in for layout preview.
+        Google and Apple fill sample name and email for this storefront experience.
       </p>
     </div>
   );

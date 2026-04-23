@@ -3,7 +3,7 @@ import { useLocation, useSearchParams } from "react-router-dom";
 import { ShopProductCard } from "../components/cards/ShopProductCard";
 import { Input } from "../components/ui/Input";
 import { StatusState } from "../components/ui/StatusState";
-import { products } from "../data/mockStore";
+import { products } from "../data/catalog";
 import type { Product } from "../types/store";
 import "../styles/ShopPage.css";
 

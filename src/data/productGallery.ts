@@ -1,5 +1,5 @@
 import type { Product } from "../types/store";
-import { products } from "./mockStore";
+import { products } from "./catalog";
 
 export const getProductBySlug = (slug: string | undefined): Product | undefined => {
   if (!slug) {

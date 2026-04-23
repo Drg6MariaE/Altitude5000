@@ -57,7 +57,6 @@ export function AccountAuthProvider({ children }: PropsWithChildren) {
       return { ok: false, error: "Enter a valid email address." };
     }
 
-    await new Promise((r) => setTimeout(r, 280));
     setUser({
       email: e,
       name: e.split("@")[0].replace(/\./g, " "),
@@ -80,7 +79,6 @@ export function AccountAuthProvider({ children }: PropsWithChildren) {
       return { ok: false, error: "Use at least 6 characters for the password." };
     }
 
-    await new Promise((r) => setTimeout(r, 320));
     setUser({
       name: n,
       email: e,
@@ -90,7 +88,6 @@ export function AccountAuthProvider({ children }: PropsWithChildren) {
   }, []);
 
   const signInWithGoogle = useCallback(async () => {
-    await new Promise((r) => setTimeout(r, 400));
     setUser({
       name: "Alexandra M.",
       email: "alexandra@gmail.com",
@@ -99,7 +96,6 @@ export function AccountAuthProvider({ children }: PropsWithChildren) {
   }, []);
 
   const signInWithApple = useCallback(async () => {
-    await new Promise((r) => setTimeout(r, 400));
     setUser({
       name: "Alexandra M.",
       email: "alexandra@privaterelay.appleid.com",

@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../cart/useCart";
-import { products } from "../data/mockStore";
+import { products } from "../data/catalog";
 import type { CartLine } from "../cart/CartStore";
 import type { Product, ProductCategory } from "../types/store";
 import "../styles/CartPage.css";

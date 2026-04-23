@@ -1,7 +1,7 @@
 import { CategoryCard } from "../components/cards/CategoryCard";
 import { Container } from "../components/ui/Container";
 import { SectionHeader } from "../components/ui/SectionHeader";
-import { categories } from "../data/mockStore";
+import { categories } from "../data/catalog";
 import "../styles/CategoriesPage.css";
 
 export const CategoriesPage = () => {

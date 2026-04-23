@@ -4,7 +4,7 @@ import {
   useState,
   type PropsWithChildren
 } from "react";
-import { products } from "../data/mockStore";
+import { products } from "../data/catalog";
 import { CartContext, type CartContextValue, type CartEntry, type CartLine } from "./CartStore";
 
 const CART_KEY = "altitude5000-cart";

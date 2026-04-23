@@ -25,7 +25,7 @@ const SUBSCRIPTION_HERO_SLIDES = [
   {
     id: "ship",
     heading: "Fast delivery",
-    text: "Ships in 24–48h with tracking by email. Straight from our roastery to your door.",
+    text: "We roast, pack, and ship on a steady rhythm—fresh coffee on its way to your door.",
   },
   {
     id: "variety",
@@ -135,30 +135,30 @@ const HOW_IT_WORKS_STEPS = [
   {
     id: "step-roast",
     title: "We roast & ship",
-    text: "Your order joins our next roast. We pack it fresh and send tracking by email within 24–48h.",
+    text: "Each cycle is roasted and packed with roast dates on the bag, then sent out on schedule.",
   },
   {
     id: "step-enjoy",
     title: "Enjoy & adjust",
-    text: "Brew at home. Skip a shipment, pause, or switch coffee anytime from your account.",
+    text: "Brew at home. Skip a shipment, pause, or switch coffee whenever your plan allows.",
   },
 ] as const;
 
-/** Maps UI package card index to `subscription_plans.id` from seed (1 Starter, 2 Pro, 3 Barista). */
-const PACKAGE_INDEX_TO_PLAN_ID = [1, 2, 3, 3] as const;
+/** Internal plan labels (1–3) tied to each subscription package card in the UI. */
+const PACKAGE_PLAN_ID_BY_CARD_INDEX = [1, 2, 3, 3] as const;
 
 const FAQ_ITEMS = [
   {
     q: "Can I change coffee and grind?",
-    a: "Yes. Update your coffee, grind, or bag size before each shipment from your account, or contact us and we’ll adjust it for you.",
+    a: "Yes. Update your coffee, grind, or bag size before each shipment, or contact us and we’ll adjust it for you.",
   },
   {
     q: "Can I skip a delivery?",
-    a: "You can skip any upcoming delivery from your subscription dashboard. Your schedule resumes on the next cycle.",
+    a: "Yes—flexible schedules let you skip an upcoming delivery when you need to, then continue on the next cycle.",
   },
   {
     q: "When am I charged?",
-    a: "We charge when each roast batch is allocated to your order—typically 24–48 hours before shipping so you always get fresh coffee.",
+    a: "Billing follows each roast cycle, usually shortly before your shipment goes out, so coffee stays fresh.",
   },
   {
     q: "Can I cancel anytime?",
@@ -166,7 +166,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Where do you ship?",
-    a: "We ship across Romania. Tracking is sent by email once your order leaves our roastery.",
+    a: "We ship across Romania with carrier updates when your order is on the way.",
   },
 ];
 
@@ -174,7 +174,7 @@ export const SubscriptionsPage = () => {
   const [selectedPlanId, setSelectedPlanId] = useState<number>(1);
   const [subscriptionBanner, setSubscriptionBanner] = useState<string | null>(null);
 
-  const subscribeWithPlan = useCallback(async (_planId: number) => {
+  const subscribeWithPlan = useCallback((_planId: number) => {
     setSubscriptionBanner(null);
     setSubscriptionBanner("Thanks — your plan choice is noted for this visit.");
   }, []);
@@ -434,7 +434,7 @@ export const SubscriptionsPage = () => {
               Start subscription
             </button>
             <p className="subscriptions-aside__fineprint">
-              Ships in 24 to 48h. Tracking by email.
+              Typical turnaround is a few days after roast; carrier updates go out when your parcel ships.
             </p>
           </aside>
         </div>
@@ -504,7 +504,7 @@ export const SubscriptionsPage = () => {
                     className="subscriptions-pill subscriptions-pill--hero"
                     style={{ marginTop: "0.75rem", width: "100%" }}
                     onClick={() => {
-                      const planId = PACKAGE_INDEX_TO_PLAN_ID[index] ?? 1;
+                      const planId = PACKAGE_PLAN_ID_BY_CARD_INDEX[index] ?? 1;
                       setSelectedPlanId(planId);
                       setSubscriptionBanner(
                         `Plan #${planId} selected — press “Start subscription” to confirm.`

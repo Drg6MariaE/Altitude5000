@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { clearAdminSession } from "../admin/adminAuth";
 import { Button } from "../components/ui/Button";
-import { products } from "../data/mockStore";
+import { products } from "../data/catalog";
 import { formatPriceRon } from "../utils/currency";
 import { PageFrame } from "./PageFrame";
 import "../styles/AdminPage.css";
@@ -15,7 +15,7 @@ export const AdminPage = () => {
   };
 
   return (
-    <PageFrame title="Admin" subtitle="Products, orders, and customers — layout preview.">
+    <PageFrame title="Admin" subtitle="Sample product table for this build.">
       <div className="admin-actions">
         <Button variant="secondary" onClick={handleSignOut}>
           Sign out admin
