@@ -1,5 +1,6 @@
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import { AppLayout } from "./components/layout/AppLayout";
+import { AccountOrdersPage } from "./pages/AccountOrdersPage";
 import { AccountPage } from "./pages/AccountPage";
 import { AdminAccessPage } from "./pages/AdminAccessPage";
 import { AdminProtectedPage } from "./pages/AdminProtectedPage";
@@ -11,6 +12,7 @@ import { ContactPage } from "./pages/ContactPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProductDetailPage } from "./pages/ProductDetailPage";
+import { SettingsPage } from "./pages/SettingsPage";
 import { ShopPage } from "./pages/ShopPage";
 import { SubscriptionsPage } from "./pages/SubscriptionsPage";
 import { WishlistPage } from "./pages/WishlistPage";
@@ -31,8 +33,9 @@ export const router = createBrowserRouter([
       { path: "cart", element: <CartPage /> },
       { path: "wishlist", element: <WishlistPage /> },
       { path: "pay", element: <CheckoutPage /> },
+      { path: "account/orders", element: <AccountOrdersPage /> },
       { path: "account", element: <AccountPage /> },
-      { path: "settings", element: <Navigate to="/account" replace /> },
+      { path: "settings", element: <SettingsPage /> },
       { path: "subscriptions", element: <SubscriptionsPage /> },
       { path: "admin-access", element: <AdminAccessPage /> },
       { path: "admin", element: <AdminProtectedPage /> },

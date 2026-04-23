@@ -1,38 +1,17 @@
 import {
-  createContext,
   useCallback,
   useEffect,
   useMemo,
   useState,
   type PropsWithChildren
 } from "react";
+import { AccountAuthContext, type AccountUser } from "./authContext";
 
 const STORAGE_KEY = "altitude5000-account-auth";
-
-export type AccountAuthProvider = "email" | "google" | "apple";
-
-export interface AccountUser {
-  name: string;
-  email: string;
-  authProvider: AccountAuthProvider;
-}
 
 interface StoredSession {
   user: AccountUser;
 }
-
-export interface AccountAuthContextValue {
-  user: AccountUser | null;
-  signIn: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
-  signUp: (name: string, email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
-  signInWithGoogle: () => Promise<void>;
-  signInWithApple: () => Promise<void>;
-  signOut: () => void;
-}
-
-export const AccountAuthContext = createContext<AccountAuthContextValue | undefined>(
-  undefined
-);
 
 function readSession(): StoredSession | null {
   if (typeof window === "undefined") {
@@ -60,8 +39,9 @@ function writeSession(user: AccountUser | null): void {
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ user } satisfies StoredSession));
 }
 
-export const AccountAuthProvider = ({ children }: PropsWithChildren) => {
-  const [user, setUser] = useState<AccountUser | null>(() => readSession()?.user ?? null);
+export function AccountAuthProvider({ children }: PropsWithChildren) {
+  const initial = readSession();
+  const [user, setUser] = useState<AccountUser | null>(() => initial?.user ?? null);
 
   useEffect(() => {
     writeSession(user);
@@ -76,6 +56,7 @@ export const AccountAuthProvider = ({ children }: PropsWithChildren) => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) {
       return { ok: false, error: "Enter a valid email address." };
     }
+
     await new Promise((r) => setTimeout(r, 280));
     setUser({
       email: e,
@@ -98,6 +79,7 @@ export const AccountAuthProvider = ({ children }: PropsWithChildren) => {
     if (p.length < 6) {
       return { ok: false, error: "Use at least 6 characters for the password." };
     }
+
     await new Promise((r) => setTimeout(r, 320));
     setUser({
       name: n,
@@ -129,7 +111,7 @@ export const AccountAuthProvider = ({ children }: PropsWithChildren) => {
     setUser(null);
   }, []);
 
-  const value = useMemo<AccountAuthContextValue>(
+  const value = useMemo(
     () => ({
       user,
       signIn,
@@ -144,4 +126,4 @@ export const AccountAuthProvider = ({ children }: PropsWithChildren) => {
   return (
     <AccountAuthContext.Provider value={value}>{children}</AccountAuthContext.Provider>
   );
-};
+}

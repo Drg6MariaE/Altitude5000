@@ -15,7 +15,7 @@ export const AdminPage = () => {
   };
 
   return (
-    <PageFrame title="Admin" subtitle="Products, orders, customers — UI only for now.">
+    <PageFrame title="Admin" subtitle="Products, orders, and customers — layout preview.">
       <div className="admin-actions">
         <Button variant="secondary" onClick={handleSignOut}>
           Sign out admin

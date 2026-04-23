@@ -18,6 +18,14 @@ export const CheckoutPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [shippingMethod, setShippingMethod] = useState<"standard" | "express">("standard");
   const [paymentMethod, setPaymentMethod] = useState<"card" | "cash">("card");
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [country, setCountry] = useState("");
+  const [city, setCity] = useState("");
+  const [postal, setPostal] = useState("");
+  const [address1, setAddress1] = useState("");
+  const [address2, setAddress2] = useState("");
 
   const subtotalRon = useMemo(() => eurToRon(subtotal), [subtotal]);
 
@@ -32,7 +40,7 @@ export const CheckoutPage = () => {
   const totalRon = subtotalRon + shippingCostRon + taxRon;
   const shippingFree = subtotalRon >= FREE_SHIPPING_RON;
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!lines.length) {
       return;
@@ -70,8 +78,8 @@ export const CheckoutPage = () => {
           <div className="cart-empty-panel">
             <h1 className="cart-empty-panel__title">Order confirmed</h1>
             <p className="cart-empty-panel__text">
-              Thank you for your purchase. You will receive shipping and tracking details by email
-              shortly.
+              Thank you for your purchase. Here is your confirmation — you can keep shopping whenever you are
+              ready.
             </p>
             <button
               type="button"
@@ -89,7 +97,7 @@ export const CheckoutPage = () => {
   return (
     <div className="cart-page">
       <div className="cart-page__inner">
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={(e) => void handleSubmit(e)}>
           <section className="cart-main" aria-labelledby="checkout-heading">
             <div className="cart-main__left checkout-page__left">
               <header className="cart-main__head">
@@ -102,19 +110,59 @@ export const CheckoutPage = () => {
               <div className="checkout-page__form">
                 <h2 className="checkout-page__section-title">Contact & shipping</h2>
                 <div className="checkout-page__grid-2">
-                  <Input placeholder="Full name" required />
-                  <Input type="email" placeholder="Email address" required />
+                  <Input
+                    placeholder="Full name"
+                    required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                  />
+                  <Input
+                    type="email"
+                    placeholder="Email address"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
                 </div>
                 <div className="checkout-page__grid-2">
-                  <Input placeholder="Phone number" required />
-                  <Input placeholder="Country" required />
+                  <Input
+                    placeholder="Phone number"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                  />
+                  <Input
+                    placeholder="Country"
+                    required
+                    value={country}
+                    onChange={(e) => setCountry(e.target.value)}
+                  />
                 </div>
                 <div className="checkout-page__grid-2">
-                  <Input placeholder="City" required />
-                  <Input placeholder="Postal code" required />
+                  <Input
+                    placeholder="City"
+                    required
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                  />
+                  <Input
+                    placeholder="Postal code"
+                    required
+                    value={postal}
+                    onChange={(e) => setPostal(e.target.value)}
+                  />
                 </div>
-                <Input placeholder="Address line 1" required />
-                <Input placeholder="Address line 2 (optional)" />
+                <Input
+                  placeholder="Address line 1"
+                  required
+                  value={address1}
+                  onChange={(e) => setAddress1(e.target.value)}
+                />
+                <Input
+                  placeholder="Address line 2 (optional)"
+                  value={address2}
+                  onChange={(e) => setAddress2(e.target.value)}
+                />
 
                 <h2 className="checkout-page__section-title">Shipping method</h2>
                 <label className="checkout-option">

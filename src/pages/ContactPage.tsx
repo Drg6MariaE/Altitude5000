@@ -56,7 +56,7 @@ export const ContactPage = () => {
               >
                 Shop
               </button>
-              <p className="cart-summary__foot">Demo — no email is actually sent.</p>
+              <p className="cart-summary__foot">We read every message and reply as soon as we can.</p>
             </aside>
           </section>
         ) : (

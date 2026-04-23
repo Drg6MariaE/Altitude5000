@@ -1,6 +1,6 @@
 # Altitude5000
 
-Storefront: Vite, React, TypeScript.
+Vite + React + TypeScript storefront.
 
 ## Run
 
@@ -9,11 +9,8 @@ npm install
 npm run dev
 ```
 
-## Routes
+## Contents
 
-Home, shop, categories, cart, wishlist, checkout, account, subscriptions, admin, contact, about.
-
-## Backend (later)
-
-- API sketch: `docs/api-contracts.md`
-- SQL: `backend/sql/`, notes in `backend/README.md`
+- `src/` — application code
+- `assets/` — images imported by the app
+- `index.html`, `vite.config.ts`, `package.json` — tooling

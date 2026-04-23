@@ -8,3 +8,15 @@
   display: flex;
   gap: 0.6rem;
 }
+
+.settings-option--row {
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.settings-option__hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  opacity: 0.85;
+}

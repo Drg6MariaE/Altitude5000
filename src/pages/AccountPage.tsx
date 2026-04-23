@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import type { AccountAuthProvider } from "../account/AccountAuthContext";
+import type { AuthProviderId } from "../account/authContext";
 import { useAccountAuth } from "../account/useAccountAuth";
 import { AccountAuthPanel } from "../components/account/AccountAuthPanel";
 import { Input } from "../components/ui/Input";
@@ -9,7 +9,7 @@ import "../styles/CartPage.css";
 import "../styles/AccountPage.css";
 import "../styles/CartShellDark.css";
 
-function providerLabel(p: AccountAuthProvider): string {
+function providerLabel(p: AuthProviderId): string {
   switch (p) {
     case "google":
       return "Google";
@@ -96,6 +96,18 @@ export const AccountPage = () => {
                   />
                   <button type="button" className="cart-pill-btn account-page__save">
                     Save profile
+                  </button>
+
+                  <h2 className="account-page__section-title">Orders</h2>
+                  <p className="account-page__orders-intro">
+                    Review order summaries and line items from your account.
+                  </p>
+                  <button
+                    type="button"
+                    className="cart-pill-btn cart-pill-btn--dark account-page__orders-btn"
+                    onClick={() => navigate("/account/orders")}
+                  >
+                    My orders
                   </button>
 
                   <h2 className="account-page__section-title">Preferences</h2>
@@ -194,9 +206,7 @@ export const AccountPage = () => {
             ) : null}
 
             <p className="cart-summary__hint account-page__hint">
-              {user
-                ? "Quick links to your shopping activity."
-                : "Sign in to sync preferences across devices (demo: local only)."}
+              {user ? "Quick links to your shopping activity." : "Sign in to unlock account tools and history."}
             </p>
 
             <div className="account-page__summary-btns">
@@ -206,6 +216,13 @@ export const AccountPage = () => {
                 onClick={() => navigate("/shop")}
               >
                 Shop
+              </button>
+              <button
+                type="button"
+                className="cart-pill-btn account-page__summary-secondary"
+                onClick={() => navigate("/account/orders")}
+              >
+                My orders
               </button>
               <button
                 type="button"
@@ -224,9 +241,7 @@ export const AccountPage = () => {
             </div>
 
             <p className="cart-summary__foot">
-              {user
-                ? "Session stored in this browser for the demo."
-                : "Create an account or sign in to continue."}
+              {user ? "You are signed in on this browser." : "Create an account or sign in to continue."}
             </p>
           </aside>
         </section>

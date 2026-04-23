@@ -1,5 +1,5 @@
 import { RouterProvider } from "react-router-dom";
-import { AccountAuthProvider } from "./account/AccountAuthContext";
+import { AccountAuthProvider } from "./account/AccountAuthProvider";
 import { CartProvider } from "./cart/CartContext";
 import { router } from "./router";
 import { ThemeProvider } from "./theme/ThemeContext";

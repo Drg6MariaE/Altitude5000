@@ -54,10 +54,15 @@ export function AccountAuthPanel() {
     e.preventDefault();
     setError(null);
     setBusy(true);
-    const res = await signIn(email, password);
-    setBusy(false);
-    if (!res.ok) {
-      setError(res.error ?? "Sign in failed.");
+    try {
+      const res = await signIn(email, password);
+      if (!res.ok) {
+        setError(res.error ?? "Sign in failed.");
+      }
+    } catch {
+      setError("Sign in failed unexpectedly.");
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -69,10 +74,15 @@ export function AccountAuthPanel() {
       return;
     }
     setBusy(true);
-    const res = await signUp(name, email, password);
-    setBusy(false);
-    if (!res.ok) {
-      setError(res.error ?? "Could not create account.");
+    try {
+      const res = await signUp(name, email, password);
+      if (!res.ok) {
+        setError(res.error ?? "Could not create account.");
+      }
+    } catch {
+      setError("Could not create account.");
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -262,8 +272,7 @@ export function AccountAuthPanel() {
       </div>
 
       <p className="account-page__auth-note">
-        Demo only — Google and Apple sign-in simulate success for design preview. Wire your OAuth
-        provider in production.
+        Google and Apple buttons complete a simulated sign-in for layout preview.
       </p>
     </div>
   );

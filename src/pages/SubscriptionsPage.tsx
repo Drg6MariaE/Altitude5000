@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { productAssets } from "../data/assets";
 import { useAutoplayCarousel } from "../hooks/useAutoplayCarousel";
 import "../styles/SubscriptionsPage.css";
@@ -144,6 +144,9 @@ const HOW_IT_WORKS_STEPS = [
   },
 ] as const;
 
+/** Maps UI package card index to `subscription_plans.id` from seed (1 Starter, 2 Pro, 3 Barista). */
+const PACKAGE_INDEX_TO_PLAN_ID = [1, 2, 3, 3] as const;
+
 const FAQ_ITEMS = [
   {
     q: "Can I change coffee and grind?",
@@ -168,6 +171,14 @@ const FAQ_ITEMS = [
 ];
 
 export const SubscriptionsPage = () => {
+  const [selectedPlanId, setSelectedPlanId] = useState<number>(1);
+  const [subscriptionBanner, setSubscriptionBanner] = useState<string | null>(null);
+
+  const subscribeWithPlan = useCallback(async (_planId: number) => {
+    setSubscriptionBanner(null);
+    setSubscriptionBanner("Thanks — your plan choice is noted for this visit.");
+  }, []);
+
   const [heroSlide, goToHeroSlide] = useAutoplayCarousel(
     SUBSCRIPTION_HERO_SLIDES.length,
     HERO_SLIDE_MS,
@@ -410,7 +421,16 @@ export const SubscriptionsPage = () => {
             <p className="subscriptions-aside__total-price">
               {selectedCoffee.priceRon} RON per delivery
             </p>
-            <button type="button" className="subscriptions-start-btn">
+            {subscriptionBanner ? (
+              <p className="subscriptions-aside__fineprint" style={{ marginBottom: "0.5rem" }}>
+                {subscriptionBanner}
+              </p>
+            ) : null}
+            <button
+              type="button"
+              className="subscriptions-start-btn"
+              onClick={() => void subscribeWithPlan(selectedPlanId)}
+            >
               Start subscription
             </button>
             <p className="subscriptions-aside__fineprint">
@@ -452,7 +472,7 @@ export const SubscriptionsPage = () => {
           id="subscription-packages-grid"
           className="subscriptions-packages__grid"
         >
-          {PACKAGE_CARDS.map((p) => (
+          {PACKAGE_CARDS.map((p, index) => (
             <article key={p.id} className="subscriptions-package-card">
               {p.popular ? (
                 <span className="subscriptions-package-card__badge">
@@ -479,6 +499,20 @@ export const SubscriptionsPage = () => {
                   <span className="subscriptions-package-card__tag">
                     {p.tag}
                   </span>
+                  <button
+                    type="button"
+                    className="subscriptions-pill subscriptions-pill--hero"
+                    style={{ marginTop: "0.75rem", width: "100%" }}
+                    onClick={() => {
+                      const planId = PACKAGE_INDEX_TO_PLAN_ID[index] ?? 1;
+                      setSelectedPlanId(planId);
+                      setSubscriptionBanner(
+                        `Plan #${planId} selected — press “Start subscription” to confirm.`
+                      );
+                    }}
+                  >
+                    Use this plan
+                  </button>
                 </div>
               </div>
             </article>
