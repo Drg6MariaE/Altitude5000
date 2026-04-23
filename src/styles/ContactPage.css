@@ -1,0 +1,103 @@
+/* Contact (same band as cart/checkout) */
+
+.contact-page__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.contact-page__form .contact-page__intro {
+  margin: 0;
+}
+
+.contact-page__form .contact-page__form-title {
+  margin: 0;
+}
+
+.contact-page__form .contact-page__submit {
+  margin-top: 0.15rem;
+}
+
+.contact-page__intro {
+  margin: 0 0 1rem;
+  max-width: 42rem;
+  font-family: "Crimson Text", Georgia, serif;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  line-height: 1.45;
+  font-weight: 700;
+  color: #392e2d;
+}
+
+.contact-page__field-label {
+  display: block;
+  margin: 0.15rem 0 0.2rem;
+  font-family: "Crimson Text", Georgia, serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #392e2d;
+}
+
+.contact-page__textarea {
+  width: 100%;
+  min-height: 8rem;
+  resize: vertical;
+  padding: 0.75rem 1rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(57, 46, 45, 0.38);
+  background: rgba(255, 255, 255, 0.68);
+  color: #392e2d;
+  font-family: "Crimson Text", Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.contact-page__textarea::placeholder {
+  color: rgba(57, 46, 45, 0.5);
+}
+
+.contact-page__textarea:focus {
+  outline: 2px solid #5b7c99;
+  outline-offset: 1px;
+}
+
+.contact-page__submit {
+  align-self: flex-start;
+  min-height: 28px;
+}
+
+.contact-page__hint {
+  max-width: 22rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-page__summary-btns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.contact-page__summary-secondary {
+  min-height: 28px;
+}
+
+/* Success state */
+.contact-page__wide {
+  max-width: 36rem;
+}
+
+.contact-page__thanks {
+  margin: 0 0 1rem;
+  font-family: "Crimson Text", Georgia, serif;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.5;
+  font-weight: 700;
+  color: #392e2d;
+}
+
+.contact-page__thanks-btn {
+  min-height: 28px;
+}

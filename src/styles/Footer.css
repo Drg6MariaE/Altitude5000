@@ -1,0 +1,167 @@
+.site-footer {
+  position: relative;
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Anchor target from header “Contact” (#contact) */
+#contact.site-footer {
+  scroll-margin-top: 1.5rem;
+}
+
+.site-footer-inner {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 264px;
+  padding: 1.5rem clamp(1rem, 6vw, 174px) 1rem;
+  display: grid;
+  grid-template-columns: max-content max-content max-content;
+  grid-template-areas:
+    "support-h shop-h contact-h"
+    "support-t shop-t contact-t"
+    "copy copy copy";
+  row-gap: 0.35rem;
+  column-gap: 1rem;
+  justify-content: space-between;
+  align-items: start;
+  background: var(--footer-bg);
+  box-shadow: var(--shadow-footer);
+  overflow: hidden;
+}
+
+.site-footer-heading {
+  position: static;
+  margin: 0;
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 50px;
+  letter-spacing: -0.0002em;
+  color: #392e2d;
+}
+
+.site-footer-text {
+  position: static;
+  margin: 0;
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.0002em;
+  color: #efe9e1;
+  text-shadow: 0 4px 4px #3b2f2f;
+}
+
+.site-footer-support {
+  grid-area: support-h;
+}
+
+.site-footer-support-links {
+  width: 310px;
+  min-height: 120px;
+  grid-area: support-t;
+  text-align: left;
+}
+
+.site-footer-shop {
+  grid-area: shop-h;
+}
+
+.site-footer-shop-links {
+  width: 201px;
+  min-height: 90px;
+  grid-area: shop-t;
+  text-align: left;
+}
+
+.site-footer-shop-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer-contact {
+  grid-area: contact-h;
+  text-align: right;
+}
+
+.site-footer-contact-details {
+  width: 306px;
+  min-height: 120px;
+  grid-area: contact-t;
+  text-align: right;
+  justify-self: end;
+}
+
+.site-footer-copyright {
+  position: static;
+  margin: 0;
+  width: 100%;
+  grid-area: copy;
+  text-align: center;
+  margin-top: 0.5rem;
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.0002em;
+  color: #efe9e1;
+  text-shadow: var(--footer-text-shadow, 0 4px 4px rgba(0, 0, 0, 0.35));
+}
+
+@media (max-width: 980px) {
+  .site-footer-inner {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+    grid-template-areas:
+      "support-h shop-h"
+      "support-t shop-t"
+      "contact-h contact-h"
+      "contact-t contact-t"
+      "copy copy";
+  }
+
+  .site-footer-contact,
+  .site-footer-contact-details {
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-footer-inner {
+    height: auto;
+    min-height: 264px;
+    padding: 1.4rem 1rem 1rem;
+    display: grid;
+    gap: 0.85rem;
+    justify-items: center;
+  }
+
+  .site-footer-heading,
+  .site-footer-text,
+  .site-footer-copyright {
+    position: static;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+  }
+
+  .site-footer-heading {
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.2;
+  }
+
+  .site-footer-text {
+    font-size: clamp(18px, 4.2vw, 24px);
+    line-height: 1.35;
+  }
+
+  .site-footer-copyright {
+    font-size: 14px;
+  }
+}

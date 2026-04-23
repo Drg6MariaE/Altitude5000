@@ -1,0 +1,15 @@
+.admin-access-wrap {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.admin-access-form {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+}
+
+.admin-access-error {
+  margin: 0;
+  color: var(--danger);
+}

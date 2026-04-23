@@ -1,0 +1,881 @@
+/* About page — gradient page, Libre Baskerville + Crimson Text */
+
+.about-page {
+  --about-tan: #e5c9ad;
+  --about-tan-text: #392e2d;
+  --about-chocolate: #3a2f28;
+  --about-chocolate-deep: #1e1916;
+  /* Reviews band gradient */
+  --about-review-band-gradient: linear-gradient(
+    180deg,
+    #3f3331 7%,
+    #5b7c99 45.19%,
+    #546a7f 81.73%,
+    #4d5865 100%
+  );
+  --about-review-card-bg: #3b2f2f;
+  --about-review-card-shadow: 1px 0 21.6px 15px rgba(59, 47, 47, 0.63);
+  /* Immersive split — same gradient as brown ellipse (mountains blend target) */
+  --about-ellipse-gradient: linear-gradient(
+    180deg,
+    #392e2d 0%,
+    rgba(59, 47, 47, 0.87) 67.31%
+  );
+  --about-inner: min(1320px, 100% - 3rem);
+  /* Align hero flush under header + shipping strip */
+  --about-hero-under-header: clamp(7.5rem, 14vw, 11.5rem);
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background: linear-gradient(180deg, #efe9e1 0%, #dcac7f 100%);
+}
+
+/* Full viewport width (break out of main padding context) */
+.about-hero-bleed {
+  width: 100vw;
+  max-width: 100%;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * var(--about-hero-under-header));
+}
+
+/* ——— Hero ——— */
+.about-hero {
+  position: relative;
+  width: 100%;
+  min-height: min(105vh, 1150px);
+  max-height: 1600px;
+  margin: 0;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+
+.about-hero__media {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--about-hero-under-header));
+  bottom: 0;
+  background: var(--about-chocolate-deep);
+  isolation: isolate;
+}
+
+/* Slight darkening on top of photos (lower exposure) */
+.about-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: rgba(12, 10, 9, 0.22);
+}
+
+.about-hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
+  z-index: 0;
+  filter: brightness(0.78) contrast(1.04);
+  transition: opacity 1.05s ease-in-out;
+  will-change: opacity;
+}
+
+.about-hero__photo--active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Large ellipse behind hero copy (~807×701, offset left) */
+.about-hero__eclipse {
+  position: absolute;
+  z-index: 5;
+  left: -124px;
+  /* Large screens: top 793px; smaller viewports use % + rem */
+  top: calc(73% + 4.25rem);
+  transform: translateY(-50%);
+  width: min(807px, calc(100vw - clamp(1.25rem, 3.5vw, 2.75rem)));
+  max-width: 807px;
+  box-sizing: border-box;
+  /* Slightly flatter than 807×701 — less vertical height */
+  aspect-ratio: 807 / 600;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.about-hero__eclipse-fill {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  /* Semi-transparent brown — darker, photo still bleeds through */
+  background: rgba(38, 30, 28, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 34px 80px -10px rgba(10, 8, 7, 0.55),
+    0 -25px 30.2px 9px rgba(12, 9, 8, 0.5);
+  padding: 0;
+}
+
+@media (min-width: 1200px) {
+  .about-hero__eclipse {
+    top: 793px;
+  }
+}
+
+.about-hero__copy-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.125rem);
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 1.05s ease-in-out;
+  will-change: opacity;
+  pointer-events: none;
+}
+
+.about-hero__copy-slide--active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.about-hero__title {
+  margin: 0;
+  padding: 0;
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 2.65vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.0002em;
+  color: #efe9e1;
+  display: inline-block;
+  max-width: min(35rem, 99%);
+  text-align: left;
+  text-shadow: 0 4px 4px #3b2f2f;
+}
+
+.about-hero__body {
+  margin: 0;
+  padding: 0;
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-size: clamp(0.9rem, 1.4vw, 1.32rem);
+  line-height: 1.52;
+  letter-spacing: -0.0002em;
+  font-weight: 400;
+  color: #efe9e1;
+  max-width: min(32rem, 99%);
+  text-align: left;
+  text-shadow: 0 4px 4px #3b2f2f;
+}
+
+/* ——— Our Story band — wide ~1440×725, ellipse + text ——— */
+.about-story-band {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(-2rem, -3vw, -0.75rem);
+  background-color: #2a221c;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  /* Taller band — more vertical room for story + beige ellipse */
+  min-height: max(660px, calc(64px + 700px));
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(1rem, 4vw, 2rem)
+    clamp(1.75rem, 4.5vw, 3rem) clamp(0.25rem, 1.5vw, 1rem);
+  box-shadow: inset 0 1px 0 rgba(59, 47, 47, 0.06);
+  overflow: hidden;
+}
+
+/* about1.png: low exposure (uniform dim) + existing atmospheric gradient */
+.about-story-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(8, 6, 5, 0.2), rgba(8, 6, 5, 0.2)),
+    linear-gradient(
+      105deg,
+      rgba(30, 24, 20, 0.28) 0%,
+      rgba(30, 24, 20, 0.12) 50%,
+      rgba(30, 24, 20, 0.38) 100%
+    );
+  background-size: cover, cover;
+  background-position: center, center;
+}
+
+.about-story {
+  position: relative;
+  z-index: 1;
+  width: min(1440px, var(--about-inner));
+  margin-left: 0;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: visible;
+}
+
+/* eclipse2text — compact vertical frame */
+.about-story__eclipse2text {
+  position: relative;
+  width: min(815px, 100%);
+  margin-top: 64px;
+  margin-left: 0;
+  margin-right: auto;
+  min-height: 620px;
+  /* Ellipse is width:100%; no horizontal bleed — overflow can stay visible for shadow */
+  overflow: visible;
+}
+
+/* Ellipse 2 only — wider + shifted left; copy stays on same coordinates */
+.about-story__ellipse2 {
+  position: absolute;
+  z-index: 0;
+  width: min(1050px, 138%);
+  max-width: none;
+  left: clamp(-15.5rem, -13vw, 2rem);
+  /* Taller ellipse so copy + tan shape breathe */
+  aspect-ratio: 1070 / 1100;
+  height: auto;
+  top: clamp(-11.5rem, -15vw, -5.5rem);
+  background: #e5c9ad;
+  border-radius: 50%;
+  box-shadow:
+    0 34px 80px -10px rgba(0, 0, 0, 0.45),
+    0 -12px 40px rgba(59, 47, 47, 0.22),
+    inset 0 0 0 1px rgba(255, 250, 244, 0.18);
+  pointer-events: none;
+}
+
+/* Title 61/97, body 61/245 — absolute in frame (desktop) */
+.about-story__copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 620px;
+  padding-bottom: 1.75rem;
+  box-sizing: border-box;
+}
+
+.about-story__title {
+  position: absolute;
+  top: calc(76px + 2.5rem - 1.25rem + 1.35rem + 1.25rem + 1.25rem);
+  left: 61px;
+  margin: 0;
+  max-width: min(443px, calc(100% - 61px));
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 3.33vw, 3rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.0002em;
+  color: #392e2d;
+}
+
+.about-story__p {
+  position: absolute;
+  top: calc(198px + 2.5rem + 1.35rem - 1.25rem + 1.35rem + 1.25rem + 1.25rem);
+  left: 61px;
+  margin: 0;
+  max-width: min(693px, calc(100% - 61px));
+  font-family: "Crimson Text", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.125rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  line-height: calc(36 / 28);
+  letter-spacing: -0.0002em;
+  color: #392e2d;
+}
+
+/* ——— Testimonials ——— */
+.about-testimonials-band {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  position: relative;
+  isolation: isolate;
+  background: var(--about-review-band-gradient);
+  padding: clamp(2.5rem, 6vw, 3.75rem) 1.5rem clamp(3rem, 7vw, 4.5rem);
+  /* Outside-only shadow: stronger cast upward + below */
+  box-shadow:
+    0 -32px 72px rgba(0, 0, 0, 0.72),
+    0 22px 56px rgba(0, 0, 0, 0.62);
+}
+
+.about-testimonials-inner {
+  width: var(--about-inner);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-testimonials__title {
+  margin: 0 auto clamp(2rem, 4.5vw, 3.75rem);
+  text-align: center;
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.0002em;
+  color: #efe9e1;
+  display: inline-block;
+  max-width: min(1063px, 100%);
+  text-shadow: 0 4px 4px #2a3946;
+}
+
+.about-testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 23.3125rem));
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 5.9375rem);
+  width: 100%;
+}
+
+.about-testimonial-card {
+  margin: 0;
+  padding: 2.15rem 1.9375rem 1.75rem;
+  background: var(--about-review-card-bg);
+  border: none;
+  border-radius: 0;
+  box-shadow: var(--about-review-card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: min(25.4375rem, 70vh);
+  box-sizing: border-box;
+}
+
+.about-testimonial-card__panel {
+  flex: 1;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.about-testimonial-card__byline {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.0002em;
+  color: #ffffff;
+  text-shadow: 0 4px 4px #3b2f2f;
+}
+
+.about-testimonial-card__quote {
+  margin: 0;
+  flex: 1;
+  width: 100%;
+  max-width: 19.875rem;
+}
+
+.about-testimonial-card__quote p {
+  margin: 0;
+  font-family: "Crimson Text", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 400;
+  line-height: calc(26 / 20);
+  letter-spacing: -0.0002em;
+  color: #e5c9ad;
+  text-align: left;
+  text-shadow: 0 4px 4px #3b2f2f;
+}
+
+.about-testimonial-card__stars {
+  text-align: left;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  letter-spacing: 0.12em;
+  color: #e5c9ad;
+  line-height: 1;
+  padding-top: 0.75rem;
+  text-shadow: none;
+}
+
+/* ——— Immersive Journey: ellipse + mountains + columns ——— */
+.about-split-band {
+  width: 100%;
+  margin: 0;
+  background: transparent;
+}
+
+.about-split--immersive {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  min-height: min(1120px, 152vw);
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Ellipse + mountains: isolated stack for luminosity blend */
+.about-split__blend {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.about-split__ellipse {
+  position: absolute;
+  width: min(1154px, 80.2vw);
+  aspect-ratio: 1143.39 / 1382.03;
+  left: 44%;
+  top: -18%;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--about-ellipse-gradient);
+  transform: translateY(clamp(0.5rem, 2vw, 1.25rem)) rotate(1.81deg);
+}
+
+.about-split__mountains {
+  position: absolute;
+  left: -8.97%;
+  bottom: 0;
+  width: 117.9%;
+  max-width: none;
+  z-index: 1;
+  pointer-events: none;
+  line-height: 0;
+  transform: translateY(clamp(2.5rem, 10vw, 6.5rem));
+}
+
+.about-split__mountains-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Luminosity blend on photo over ellipse */
+  mix-blend-mode: luminosity;
+  opacity: 0.42;
+  filter: contrast(1.2) brightness(0.94) saturate(0);
+}
+
+.about-split__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.about-split__diff {
+  padding: clamp(3.5rem, 6.75vw, 5.75rem) clamp(1rem, 2vw, 1.5rem)
+    clamp(1rem, 2vw, 1.5rem);
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  max-width: none;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.about-split__diff-title {
+  margin: 0 auto clamp(0.65rem, 1.75vw, 1rem);
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.4rem, 3.1vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.0002em;
+  text-align: center;
+  color: #3b2f2f;
+  max-width: 32rem;
+  width: 100%;
+}
+
+.about-diff-paragraph {
+  margin: 0 auto clamp(1rem, 2.5vw, 1.75rem);
+  max-width: 30rem;
+  font-family: "Crimson Text", Georgia, "Times New Roman", serif;
+  font-size: clamp(1rem, 1.85vw, 1.45rem);
+  font-weight: 700;
+  line-height: calc(36 / 28);
+  letter-spacing: -0.0002em;
+  color: #3b2f2f;
+  text-align: left;
+}
+
+.about-diff-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3.5vw, 1.85rem);
+  margin-top: 0.25rem;
+  padding-top: 0.5rem;
+  width: 100%;
+}
+
+.about-diff__icon {
+  display: block;
+  width: clamp(56px, 9vw, 92px);
+  height: clamp(56px, 9vw, 92px);
+  color: #000000;
+  flex-shrink: 0;
+}
+
+/* Slightly smaller than sun/rain; square box keeps the tree proportional (no vertical squash) */
+.about-diff__icon--last {
+  width: clamp(44px, 6.75vw, 72px);
+  height: clamp(44px, 6.75vw, 72px);
+}
+
+.about-split__faq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  padding: clamp(2.75rem, 5.5vw, 4.5rem) clamp(1rem, 2vw, 1.5rem)
+    clamp(1rem, 2vw, 1.5rem);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.about-faq-block {
+  width: 100%;
+  max-width: 41.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.85rem, 2.2vw, 2rem);
+  padding-top: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.about-faq-block__title {
+  margin: 0;
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2.85vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.0002em;
+  text-align: center;
+  color: #e5c9ad;
+}
+
+.about-faq-block__content {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  padding: 0 0.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-faq-eclipse__inner {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  width: 100%;
+}
+
+.about-faq-panel {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+  padding-right: 0.25rem;
+}
+
+.about-faq-panel--active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.about-faq-panel__q {
+  margin: 0 0 clamp(0.5rem, 1.5vw, 0.75rem);
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-size: clamp(0.95rem, 1.85vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.0002em;
+  color: #efe9e1;
+}
+
+.about-faq-panel__a {
+  margin: 0;
+  font-family: "Crimson Text", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.05rem, 2vw, 1.55rem);
+  font-weight: 700;
+  line-height: calc(36 / 28);
+  letter-spacing: -0.0002em;
+  color: #e5c9ad;
+}
+
+@media (max-width: 1024px) {
+  .about-story__eclipse2text {
+    margin-top: clamp(1.5rem, 6vw, 52px);
+    width: 100%;
+  }
+
+  .about-story__ellipse2 {
+    left: 0;
+    width: 100%;
+    top: clamp(-9rem, -12.5vw, -3.75rem);
+  }
+
+  .about-story__copy {
+    min-height: 0;
+    padding-top: 3.85rem;
+    padding-left: clamp(1rem, 5vw, 61px);
+    padding-right: 0.5rem;
+    padding-bottom: clamp(2rem, 6vw, 4rem);
+  }
+
+  .about-story__title,
+  .about-story__p {
+    position: static;
+    left: auto;
+    top: auto;
+    max-width: 100%;
+  }
+
+  .about-story__title {
+    margin-bottom: clamp(1.25rem, 4vw, 2rem);
+  }
+}
+
+@media (max-width: 960px) {
+  .about-testimonials__grid {
+    grid-template-columns: 1fr;
+    max-width: 23.3125rem;
+    margin: 0 auto;
+    gap: 1.25rem;
+  }
+
+  .about-testimonial-card {
+    min-height: unset;
+  }
+
+  .about-split--immersive {
+    min-height: unset;
+    padding: 0;
+  }
+
+  .about-split__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-split__ellipse {
+    left: 50%;
+    transform: translateX(-32%) translateY(clamp(0.5rem, 2vw, 1.25rem))
+      rotate(1.81deg);
+    width: min(48vw, 500px);
+    top: -12%;
+  }
+
+  .about-split__mountains {
+    left: -5%;
+    width: 110%;
+    transform: translateY(clamp(2rem, 8vw, 4.5rem));
+  }
+
+  .about-split__diff {
+    padding: 3.5rem 0 1.5rem;
+  }
+
+  .about-split__faq {
+    padding: 2.75rem 0 1.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-page {
+    --about-hero-under-header: 0rem;
+  }
+
+  .about-hero-bleed {
+    margin-top: 0;
+  }
+
+  .about-story-band {
+    min-height: min(680px, 95vh);
+  }
+
+  .about-story__eclipse2text {
+    margin-top: clamp(1.5rem, 5vw, 3rem);
+    min-height: 0;
+  }
+
+  .about-story__ellipse2 {
+    left: 0;
+    width: 100%;
+    top: clamp(-8rem, -10.5vw, -3.25rem);
+  }
+
+  .about-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: unset;
+    max-height: none;
+  }
+
+  .about-hero__media {
+    position: relative;
+    top: 0;
+    height: 96vh;
+    min-height: 620px;
+    flex-shrink: 0;
+  }
+
+  .about-hero__eclipse {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    z-index: 5;
+    width: min(92%, 480px);
+    margin: -2rem auto 0;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero__photo,
+  .about-hero__copy-slide,
+  .about-faq-panel {
+    transition: none;
+  }
+}
+
+/* Dark: story, split, FAQ */
+:root[data-theme="dark"] .about-page,
+:root.dark .about-page {
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-main) 100%);
+}
+
+:root[data-theme="dark"] .about-story-band,
+:root.dark .about-story-band {
+  background-color: #1a1614;
+}
+
+:root[data-theme="dark"] .about-story-band::before,
+:root.dark .about-story-band::before {
+  background-image:
+    linear-gradient(rgba(4, 6, 10, 0.28), rgba(4, 6, 10, 0.28)),
+    linear-gradient(
+      105deg,
+      rgba(8, 10, 14, 0.45) 0%,
+      rgba(8, 10, 14, 0.2) 50%,
+      rgba(8, 10, 14, 0.5) 100%
+    );
+  background-size: cover, cover;
+  background-position: center, center;
+}
+
+:root[data-theme="dark"] .about-story__title,
+:root[data-theme="dark"] .about-story__p,
+:root.dark .about-story__title,
+:root.dark .about-story__p {
+  color: var(--text-main);
+}
+
+:root[data-theme="dark"] .about-story__ellipse2,
+:root.dark .about-story__ellipse2 {
+  background: #3a322c;
+  box-shadow:
+    0 34px 80px -10px rgba(0, 0, 0, 0.55),
+    0 -12px 40px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 250, 244, 0.08);
+}
+
+:root[data-theme="dark"] .about-hero__eclipse-fill,
+:root.dark .about-hero__eclipse-fill {
+  background: rgba(22, 18, 16, 0.82);
+  box-shadow:
+    0 34px 80px -10px rgba(0, 0, 0, 0.55),
+    0 -25px 30.2px 9px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] .about-hero__title,
+:root[data-theme="dark"] .about-hero__body,
+:root.dark .about-hero__title,
+:root.dark .about-hero__body {
+  color: var(--text-on-accent);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] .about-split__diff-title,
+:root[data-theme="dark"] .about-diff-paragraph,
+:root.dark .about-split__diff-title,
+:root.dark .about-diff-paragraph {
+  color: var(--text-main);
+}
+
+:root[data-theme="dark"] .about-diff__icon,
+:root.dark .about-diff__icon {
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .about-faq-block__title,
+:root[data-theme="dark"] .about-faq-panel__a,
+:root.dark .about-faq-block__title,
+:root.dark .about-faq-panel__a {
+  color: var(--accent-gold);
+}
+
+:root[data-theme="dark"] .about-faq-panel__q,
+:root.dark .about-faq-panel__q {
+  color: var(--text-main);
+}
+
+:root[data-theme="dark"] .about-testimonials-band,
+:root.dark .about-testimonials-band {
+  box-shadow:
+    0 -34px 76px rgba(0, 0, 0, 0.78),
+    0 24px 58px rgba(0, 0, 0, 0.7);
+}
+
+:root[data-theme="dark"] .about-testimonials__title,
+:root.dark .about-testimonials__title {
+  color: var(--text-on-accent);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="dark"] .about-testimonial-card__byline,
+:root.dark .about-testimonial-card__byline {
+  color: #f5f0ea;
+}
+
+:root[data-theme="dark"] .about-testimonial-card__quote p,
+:root[data-theme="dark"] .about-testimonial-card__stars,
+:root.dark .about-testimonial-card__quote p,
+:root.dark .about-testimonial-card__stars {
+  color: var(--accent-gold);
+}

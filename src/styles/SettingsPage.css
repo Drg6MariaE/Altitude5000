@@ -1,0 +1,10 @@
+.settings-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.settings-option {
+  padding: 0.8rem;
+  display: flex;
+  gap: 0.6rem;
+}
